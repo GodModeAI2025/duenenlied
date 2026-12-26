@@ -76,3 +76,33 @@ Three.js verformt den Wal mit einem Skelett aus sieben Gelenken. Flossen und Flu
 Der Test gleitet durch einen Ring, entfernt sich vom Wal, kehrt zur Drehung zurück und durchfliegt die drei Orte. Erst der 36.000. Spielschritt beendet die Reise. Online treffen beide den ersten Ring und hören gemeinsam zwei Töne. Der Wal dreht sich vor der tiefen Sonne langsam auf den Rücken. Die Kamera zeigt die helle Unterseite, die gefächerten Flossen und die bewegliche Fluke. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Die Farben wechseln stufenweise. Auf schmalen Geräten werden die Gleiter kleiner, wenn sie sich weit voneinander entfernen. Der Gesang ist ein synthetischer Klang. Die zehn Minuten zählen aktive Spielzeit.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Gleite dem Himmelswal von der Rosenwüste bis in die Lichterstadt hinterher. Triff die Ringe in seiner Spur. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+Pfeile / WASD – Gleiten · Maus ziehen – Richtung wählen
+
+Links den Kreis ziehen. Folge dem Wal durch die Ringe.
+
+### Was sich im Spiel gezeigt hat
+
+Hinter dem Wal wechseln Himmel und Boden schnell die Farbe. Ein ruhiger, dunkler Grund hält Strecke und Höhe lesbar. Schmale Ansichten lassen der dritten Angabe eine eigene Zeile.
+
+Warme Lichtkanten zeichnen die Dünen nach. Die Kontur der entfernten Hügel behält eine begrenzte Strichbreite. Die Papierstruktur ist an die Bildbreite angepasst.
+
+### Wiederholbare Prüfung
+
+Hinter dem Wal durch einen Ring gleiten. Beim Helligkeitswechsel die Höhe ablesen und bis zum Ende der Reise steuern.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 6 von 12, Spielschritt 3775 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Dünenlied vor der Änderung](bilder/steuerung-vorher.jpg) | ![Dünenlied nach der Änderung](bilder/steuerung-nachher.jpg) |

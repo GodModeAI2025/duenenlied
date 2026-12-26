@@ -123,8 +123,11 @@ function dunes(){
         shadow=mix(shadow,vec3(.026,.014,.105),night);
         lit=mix(lit,mix(vec3(.688,.106,.315),vec3(.177,.311,.531),step(.0,dune)),dusk);
         vec3 color=mix(shadow,lit,step(.261,facing));
+        float ridge=smoothstep(.35,.91,facing);
+        color=mix(color,vec3(1.,.85,.56),.23*ridge*(1.-night));
+        color*=.88+.12*smoothstep(-.45,.13,facing);
         float line=abs(fract((p.y+.054*z+.206*sin(.22*p.x))*.64)-.5);
-        float thick=max(.013,fwidth(p.y)*.323);
+        float thick=clamp(fwidth(p.y)*.352,.015,.21);
         color=mix(color,vec3(.017,.008,.021),1.-smoothstep(.0,thick,line));
         float fog=floor(6.*smoothstep(41.,164.,distance(cameraPosition,p)))/6.;
         color=mix(color,mix(vec3(.972,.305,.217),vec3(.199,.043,.246),night),fog*.69);
@@ -423,7 +426,7 @@ function draw(dt){
   }
   if(hero>0){eye.lerp(vec(1,21.13,11.89*stretch),hero*.84);look.lerp(vec(1.56,20.54,-23),hero)}
   if(fade>0)look.y-=4.2*fade;
-  let paperScale=1;
+  let paperScale=narrow?1.08:1.16;
   // Der Abstand folgt auf schmalen Geräten auch dem zweiten Gleiter.
   if(net.active){
     const a=players[0],b=players[1],cx=(a.x+b.x)*.5,cy=(a.y+b.y)*.5;
@@ -450,5 +453,5 @@ function draw(dt){
 run({id:'duenenlied',duo,title:'Dünenlied',over:'Ein Flug in drei Farben',start:'Losgleiten',
   text:'Gleite mit dem Wal über die Dünen. In seiner Nähe hörst du ihn singen. Jeder Ring fügt einen Ton hinzu.',
   aside:'Zehn Minuten bis die Sonne sinkt. Es gibt nichts zu verlieren.',
-  keys:'Pfeile oder WASD   Gleiten      Maus gedrückt ziehen   Lenken',phone:'Zum Lenken links mit dem Finger ziehen.',
+  controls:[['Pfeile / WASD','Gleiten'],['Maus ziehen','Richtung wählen']],phone:'Links den Kreis ziehen. Folge dem Wal durch die Ringe.',
   mouseAxis:true,setup,reset,tick,draw,render:()=>print()});

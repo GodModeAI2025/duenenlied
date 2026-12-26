@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/duenenlied/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Ein Himmelswal zieht von der Rosenwüste durch das Nachtmeer in die Lichterstadt. Folge seiner Spur oder fliege für dich. Nach zehn Minuten sinkt die Sonne. Niemand kann verlieren.
 
 ## Start und Steuerung
